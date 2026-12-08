@@ -126,16 +126,25 @@
     const next = document.querySelector('#next');
     const controls = document.querySelector('#controls');
     const correctAnswers = { q1: 'steel', q2: 'attract', q3: 'repulsion' };
+    // vg_ui supplies the registry lesson ID when opening this page.
+    const lid = new URLSearchParams(window.location.search).get('lid');
+    const maxScore = Object.keys(correctAnswers).length;
     let currentStep = 0;
+    let quizScore = 0;
+
+    function emitLessonEvent(type, data) {
+      if (!lid || window.parent === window) return;
+      window.parent.postMessage({ type, lid, data }, '*');
+    }
 
     function advance() {
       if (currentStep === 1) {
         if (!quiz.reportValidity()) return;
 
         const answers = new FormData(quiz);
-        const correct = Object.entries(correctAnswers)
+        quizScore = Object.entries(correctAnswers)
           .filter(([question, answer]) => answers.get(question) === answer).length;
-        score.textContent = 'You got ' + correct + ' out of 3 correct.';
+        score.textContent = 'You got ' + quizScore + ' out of ' + maxScore + ' correct.';
       }
 
       steps[currentStep].hidden = true;
@@ -145,9 +154,14 @@
       stepLabel.textContent = 'Step ' + (currentStep + 1) + ' of ' + steps.length;
       controls.hidden = currentStep === steps.length - 1;
       steps[currentStep].querySelector('h2').focus();
+
+      if (controls.hidden) {
+        emitLessonEvent('vg:lesson-completed', { score: quizScore, max_score: maxScore });
+      }
     }
 
     next.addEventListener('click', advance);
+    window.addEventListener('load', () => emitLessonEvent('vg:lesson-started', {}), { once: true });
   </script>
 </body>
 </html>
