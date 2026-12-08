@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Electricity and Circuits | VidyaGuru</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font: 17px/1.55 system-ui, sans-serif;
+      color: #182744;
+      background: #edf4ff;
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; padding: clamp(16px, 5vw, 60px); }
+    main { max-width: 760px; margin: auto; }
+    header { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 8px; }
+    header p { margin: 0; }
+    .subject { color: #294d88; font-weight: 750; }
+    progress { display: block; width: 100%; height: 8px; margin-bottom: 20px; accent-color: #244ac3; }
+    .card { padding: clamp(20px, 5vw, 42px); background: white; border-radius: 22px; box-shadow: 0 12px 35px #23396216; }
+    h1, h2 { margin: 0 0 12px; line-height: 1.12; letter-spacing: -.035em; font-size: clamp(2rem, 6vw, 3.3rem); }
+    p { margin: 0 0 14px; }
+    .hero {
+      display: grid;
+      gap: 18px;
+      padding: clamp(18px, 4vw, 30px);
+      margin-bottom: 20px;
+      color: #fff;
+      background: radial-gradient(ellipse at right, #334d9a, #192751 70%);
+      border-radius: 16px;
+    }
+    .hero p { color: #e1eaff; margin: 0; }
+    .example { padding: 14px 18px; background: #e9f5ff; border-radius: 12px; }
+    .source { font-size: .88rem; }
+    a { color: #2049ad; }
+    fieldset { margin: 18px 0 0; padding: 12px; border: 1px solid #cbd7ed; border-radius: 12px; }
+    legend { font-weight: 720; padding: 0 6px; }
+    label { display: flex; align-items: baseline; gap: 10px; padding: 7px; cursor: pointer; border-radius: 6px; }
+    label:has(:checked) { background: #e8efff; }
+    input { accent-color: #244ac3; }
+    ol { padding-left: 1.5rem; }
+    li { padding-left: .25rem; margin-bottom: 14px; }
+    li p { margin: 4px 0; }
+    .controls { display: flex; justify-content: flex-end; margin-top: 24px; }
+    button { background: #244ac3; color: white; border: 0; padding: 11px 25px; border-radius: 12px; font: inherit; font-weight: 720; cursor: pointer; }
+    button:hover { background: #193897; }
+    :focus-visible { outline: 3px solid #a83c00; outline-offset: 4px; }
+    .finish { text-align: center; padding-block: 24px; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="subject">Grade 6 Science</p>
+      <p id="step-label">Step 1 of 4</p>
+    </header>
+    <progress id="progress" value="1" max="4" aria-label="Lesson progress">1 of 4</progress>
+
+    <div class="card">
+      <section class="step" aria-labelledby="learn-title">
+        <div class="hero">
+          <div>
+            <h1 id="learn-title" tabindex="-1">Electricity and circuits</h1>
+            <p>What happens inside a torch when you switch it on?</p>
+          </div>
+        </div>
+        <p>A torch needs electrical energy to light up. An <strong>electric cell</strong> supplies that energy. It has two ends called <strong>terminals</strong>, marked plus (+) and minus (−).</p>
+        <p>Imagine a path from one end of the cell, through a wire and a bulb, and back to the other end. This complete path is a <strong>closed circuit</strong>. Electric current can flow around the loop and make the bulb glow.</p>
+        <p class="example"><strong>Think about a switch.</strong> When you switch the torch off, the switch makes a gap in the path. This is an <strong>open circuit</strong>. The current stops flowing and the bulb goes out.</p>
+        <p class="source">Grade 6 reading connection: <a href="https://ncert.nic.in/textbook/pdf/fesc112.pdf">NCERT <cite>Science</cite>, “Electricity and Circuits”</a>.</p>
+      </section>
+
+      <section class="step" aria-labelledby="quiz-title" hidden>
+        <h2 id="quiz-title" tabindex="-1">Quick quiz</h2>
+        <p>Choose one answer for each question.</p>
+        <form id="quiz">
+          <fieldset>
+            <legend>1. What supplies electrical energy in a torch?</legend>
+            <label><input type="radio" name="q1" value="switch" required> The switch.</label>
+            <label><input type="radio" name="q1" value="cell"> The electric cell.</label>
+            <label><input type="radio" name="q1" value="wire"> The wires.</label>
+          </fieldset>
+          <fieldset>
+            <legend>2. In which circuit can current flow through the bulb?</legend>
+            <label><input type="radio" name="q2" value="closed" required> A closed circuit with a complete loop.</label>
+            <label><input type="radio" name="q2" value="gap"> A circuit with a gap in one wire.</label>
+            <label><input type="radio" name="q2" value="single"> A circuit connected to only one terminal of the cell.</label>
+          </fieldset>
+          <fieldset>
+            <legend>3. Why does the bulb go out when you turn the switch off?</legend>
+            <label><input type="radio" name="q3" value="empty" required> The cell immediately runs out of energy.</label>
+            <label><input type="radio" name="q3" value="reverse"> The current flows the other way.</label>
+            <label><input type="radio" name="q3" value="open"> The switch opens the circuit.</label>
+          </fieldset>
+        </form>
+      </section>
+
+      <section class="step" aria-labelledby="answers-title" hidden>
+        <h2 id="answers-title" tabindex="-1">Correct answers</h2>
+        <p id="score"></p>
+        <ol>
+          <li><strong>The electric cell.</strong><p>The cell supplies the energy that makes the bulb glow.</p></li>
+          <li><strong>A closed circuit with a complete loop.</strong><p>Current can flow when the path goes from one terminal, through the bulb, and back to the other terminal.</p></li>
+          <li><strong>The switch opens the circuit.</strong><p>The gap stops current from flowing through the bulb.</p></li>
+        </ol>
+      </section>
+
+      <section class="step finish" aria-labelledby="finish-title" hidden>
+        <h2 id="finish-title" tabindex="-1">Congratulations!</h2>
+        <p>You’ve finished the electricity lesson. See you in the next lesson!</p>
+      </section>
+
+      <div class="controls" id="controls">
+        <button type="button" id="next">Next</button>
+      </div>
+    </div>
+  </main>
+  <script>
+    const steps = Array.from(document.querySelectorAll('.step'));
+    const progress = document.querySelector('#progress');
+    const stepLabel = document.querySelector('#step-label');
+    const quiz = document.querySelector('#quiz');
+    const score = document.querySelector('#score');
+    const next = document.querySelector('#next');
+    const controls = document.querySelector('#controls');
+    const correctAnswers = { q1: 'cell', q2: 'closed', q3: 'open' };
+    let currentStep = 0;
+
+    function advance() {
+      if (currentStep === 1) {
+        if (!quiz.reportValidity()) return;
+
+        const answers = new FormData(quiz);
+        const correct = Object.entries(correctAnswers)
+          .filter(([question, answer]) => answers.get(question) === answer).length;
+        score.textContent = 'You got ' + correct + ' out of 3 correct.';
+      }
+
+      steps[currentStep].hidden = true;
+      currentStep += 1;
+      steps[currentStep].hidden = false;
+      progress.value = currentStep + 1;
+      stepLabel.textContent = 'Step ' + (currentStep + 1) + ' of ' + steps.length;
+      controls.hidden = currentStep === steps.length - 1;
+      steps[currentStep].querySelector('h2').focus();
+    }
+
+    next.addEventListener('click', advance);
+  </script>
+</body>
+</html>

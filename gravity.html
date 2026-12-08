@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gravity | VidyaGuru</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font: 17px/1.55 system-ui, sans-serif;
+      color: #182744;
+      background: #edf4ff;
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; padding: clamp(16px, 5vw, 60px); }
+    main { max-width: 760px; margin: auto; }
+    header { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 8px; }
+    header p { margin: 0; }
+    .subject { color: #294d88; font-weight: 750; }
+    progress { display: block; width: 100%; height: 8px; margin-bottom: 20px; accent-color: #244ac3; }
+    .card { padding: clamp(20px, 5vw, 42px); background: white; border-radius: 22px; box-shadow: 0 12px 35px #23396216; }
+    h1, h2 { margin: 0 0 12px; line-height: 1.12; letter-spacing: -.035em; font-size: clamp(2rem, 6vw, 3.3rem); }
+    p { margin: 0 0 14px; }
+    .hero {
+      display: grid;
+      gap: 18px;
+      padding: clamp(18px, 4vw, 30px);
+      margin-bottom: 20px;
+      color: #fff;
+      background: radial-gradient(ellipse at right, #334d9a, #192751 70%);
+      border-radius: 16px;
+    }
+    .hero p { color: #e1eaff; margin: 0; }
+    .example { padding: 14px 18px; background: #e9f5ff; border-radius: 12px; }
+    .source { font-size: .88rem; }
+    a { color: #2049ad; }
+    fieldset { margin: 18px 0 0; padding: 12px; border: 1px solid #cbd7ed; border-radius: 12px; }
+    legend { font-weight: 720; padding: 0 6px; }
+    label { display: flex; align-items: baseline; gap: 10px; padding: 7px; cursor: pointer; border-radius: 6px; }
+    label:has(:checked) { background: #e8efff; }
+    input { accent-color: #244ac3; }
+    ol { padding-left: 1.5rem; }
+    li { padding-left: .25rem; margin-bottom: 14px; }
+    li p { margin: 4px 0; }
+    .controls { display: flex; justify-content: flex-end; margin-top: 24px; }
+    button { background: #244ac3; color: white; border: 0; padding: 11px 25px; border-radius: 12px; font: inherit; font-weight: 720; cursor: pointer; }
+    button:hover { background: #193897; }
+    :focus-visible { outline: 3px solid #a83c00; outline-offset: 4px; }
+    .finish { text-align: center; padding-block: 24px; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="subject">Grade 6 Science</p>
+      <p id="step-label">Step 1 of 4</p>
+    </header>
+    <progress id="progress" value="1" max="4" aria-label="Lesson progress">1 of 4</progress>
+
+    <div class="card">
+      <section class="step" aria-labelledby="learn-title">
+        <div class="hero">
+          <div>
+            <h1 id="learn-title" tabindex="-1">What is gravity?</h1>
+            <p>Why does a ball come back down after you toss it up?</p>
+          </div>
+        </div>
+        <p><strong>Gravity is a pull.</strong> Earth's gravity pulls you and the things around you toward the centre of Earth. Near the ground, we call that direction <strong>down</strong>.</p>
+        <p>Earth can pull on a ball even while the ball is in the air. When you toss it straight up, gravity slows it down on the way up and pulls it back toward the ground.</p>
+        <p class="example"><strong>Try it.</strong> Hold an eraser a little above a table and let go. It falls toward the table because Earth pulls on it, even after your hand lets go.</p>
+        <p class="source">Grade 6 reading connection: <a href="https://ncert.nic.in/textbook.php?fecu1=0-12">NCERT <cite>Curiosity</cite>, “Beyond Earth”</a>.</p>
+      </section>
+
+      <section class="step" aria-labelledby="quiz-title" hidden>
+        <h2 id="quiz-title" tabindex="-1">Quick quiz</h2>
+        <p>Choose one answer for each question.</p>
+        <form id="quiz">
+          <fieldset>
+            <legend>1. Why does the eraser fall when you let go?</legend>
+            <label><input type="radio" name="q1" value="air" required> Air pushes it up.</label>
+            <label><input type="radio" name="q1" value="gravity"> Earth pulls it down.</label>
+            <label><input type="radio" name="q1" value="hand"> Your hand keeps pushing it.</label>
+          </fieldset>
+          <fieldset>
+            <legend>2. Which way does Earth's gravity pull a ball?</legend>
+            <label><input type="radio" name="q2" value="up" required> Away from Earth.</label>
+            <label><input type="radio" name="q2" value="side"> Sideways along the ground.</label>
+            <label><input type="radio" name="q2" value="centre"> Toward Earth's centre.</label>
+          </fieldset>
+          <fieldset>
+            <legend>3. When does Earth's gravity pull on a ball you toss up?</legend>
+            <label><input type="radio" name="q3" value="both" required> On the way up and on the way down.</label>
+            <label><input type="radio" name="q3" value="down"> Only on the way down.</label>
+            <label><input type="radio" name="q3" value="ground"> Only after it lands.</label>
+          </fieldset>
+        </form>
+      </section>
+
+      <section class="step" aria-labelledby="answers-title" hidden>
+        <h2 id="answers-title" tabindex="-1">Correct answers</h2>
+        <p id="score"></p>
+        <ol>
+          <li><strong>Earth pulls it down.</strong><p>Earth's pull makes the eraser fall when you let go.</p></li>
+          <li><strong>Toward Earth's centre.</strong><p>Near the ground, we call this direction down.</p></li>
+          <li><strong>On the way up and on the way down.</strong><p>Gravity keeps pulling the ball toward Earth even while the ball is moving up.</p></li>
+        </ol>
+      </section>
+
+      <section class="step finish" aria-labelledby="finish-title" hidden>
+        <h2 id="finish-title" tabindex="-1">Congratulations!</h2>
+        <p>You’ve finished the gravity lesson. See you in the next lesson!</p>
+      </section>
+
+      <div class="controls" id="controls">
+        <button type="button" id="next">Next</button>
+      </div>
+    </div>
+  </main>
+  <script>
+    const steps = Array.from(document.querySelectorAll('.step'));
+    const progress = document.querySelector('#progress');
+    const stepLabel = document.querySelector('#step-label');
+    const quiz = document.querySelector('#quiz');
+    const score = document.querySelector('#score');
+    const next = document.querySelector('#next');
+    const controls = document.querySelector('#controls');
+    const correctAnswers = { q1: 'gravity', q2: 'centre', q3: 'both' };
+    let currentStep = 0;
+
+    function advance() {
+      if (currentStep === 1) {
+        if (!quiz.reportValidity()) return;
+
+        const answers = new FormData(quiz);
+        const correct = Object.entries(correctAnswers)
+          .filter(([question, answer]) => answers.get(question) === answer).length;
+        score.textContent = 'You got ' + correct + ' out of 3 correct.';
+      }
+
+      steps[currentStep].hidden = true;
+      currentStep += 1;
+      steps[currentStep].hidden = false;
+      progress.value = currentStep + 1;
+      stepLabel.textContent = 'Step ' + (currentStep + 1) + ' of ' + steps.length;
+      controls.hidden = currentStep === steps.length - 1;
+      steps[currentStep].querySelector('h2').focus();
+    }
+
+    next.addEventListener('click', advance);
+  </script>
+</body>
+</html>
